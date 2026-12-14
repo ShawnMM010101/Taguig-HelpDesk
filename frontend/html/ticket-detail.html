@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Ticket details | City Hall Help Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/styles.css?v=5">
+  <script src="../js/theme.js"></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body data-view="detail">
+  <div id="root">
+    <div class="app" id="app">
+      <aside id="side">
+        <div class="side-head">
+          <div class="logo">
+            <i aria-hidden="true">
+              <svg width="24" height="23" viewBox="0 0 27 26" aria-hidden="true">
+                <path fill="#1e4db7" d="M13.5 0L27 10H0z"></path>
+                <g fill="#ffffff">
+                  <rect x="3" y="11" width="3" height="11"></rect>
+                  <rect x="12" y="11" width="3" height="11"></rect>
+                  <rect x="21" y="11" width="3" height="11"></rect>
+                  <rect x="1" y="23" width="26" height="3"></rect>
+                </g>
+              </svg>
+            </i>
+            <div>City Hall<small>Help desk</small></div>
+          </div>
+          <button class="hb" type="button" id="menu-toggle" aria-label="Toggle navigation menu" aria-controls="side" aria-expanded="true">
+            <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">
+              <path d="M1 1.5h16M1 7h16M1 12.5h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </button>
+        </div>
+        <a class="nav" data-role="barangay" data-nav="tickets" href="tickets.html">My tickets</a>
+        <a class="nav" data-role="barangay" href="tickets.html?new=1">Submit ticket</a>
+        <a class="nav" data-role="staff" data-nav="staff" href="staff.html">All tickets</a>
+        <section class="sidebar-calendar" id="sidebar-calendar" aria-label="Ticket calendar">
+          <div class="calendar-heading">
+            <button class="calendar-step" type="button" id="calendar-prev" aria-label="Previous month">‹</button>
+            <h2 id="calendar-month"></h2>
+            <button class="calendar-step" type="button" id="calendar-next" aria-label="Next month">›</button>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+          </div>
+          <div class="calendar-days" id="calendar-days" role="grid"></div>
+          <div class="calendar-agenda" aria-live="polite">
+            <b class="calendar-agenda-title" id="calendar-agenda-title"></b>
+            <ul class="calendar-events" id="calendar-events"></ul>
+          </div>
+        </section>
+
+        <div class="role">
+          <b>Preview as</b>
+          <div class="seg" role="group" aria-label="Preview role">
+            <button type="button" data-set-role="barangay">Barangay</button>
+            <button type="button" data-set-role="staff">City Hall</button>
+          </div>
+        </div>
+        <a class="nav nav-signout" href="index.html">Sign out</a>
+      </aside>
+      <main>
+        <header>
+          <div class="header-title">
+            <h1 id="page-title"></h1>
+          </div>
+          <div class="header-actions">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+              <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+              <span class="theme-toggle__label">Dark mode</span>
+            </button>
+            <div class="who">
+              <span class="tag" id="who-tag"></span>
+              <span id="who-name"></span>
+              <span class="av" id="who-av" aria-hidden="true"></span>
+            </div>
+          </div>
+        </header>
+        <div class="page">
+          <a class="back" id="back-link" href="tickets.html">← Back to tickets</a>
+          <div class="card empty" id="detail-missing" hidden>Ticket not found.</div>
+          <div id="detail-body">
+            <section class="detail-heading">
+              <div class="detail-title">
+                <span class="ticket-id" id="d-id"></span>
+                <h2 id="d-sub"></h2>
+                <p class="hint" id="d-filed"></p>
+              </div>
+              <div class="detail-aside">
+                <div class="detail-badges">
+                  <span class="status-pill" id="d-status"></span>
+                  <span class="priority-chip" id="d-pri"></span>
+                  <span class="category-chip" id="d-cat"></span>
+                </div>
+                <div class="detail-facts">
+                  <span id="d-person"><b>Assigned Person</b></span>
+                  <span id="d-date"><b>Filed</b></span>
+                  <span id="d-visit" hidden><b>Scheduled visit</b></span>
+                  <span class="dispatch-inline" id="d-dispatch" hidden><b>Dispatch notes</b><em></em></span>
+                </div>
+              </div>
+            </section>
+            <section class="progress-card" aria-label="Ticket processing progress">
+              <div class="progress-heading"><b>Processing progress</b><span class="status-pill" id="p-status"></span></div>
+              <div class="progress-track" id="p-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span id="p-bar"></span></div>
+              <ol class="progress-steps">
+                <li><span></span><small>Received</small></li>
+                <li><span></span><small>Assigned</small></li>
+                <li><span></span><small>In progress</small></li>
+                <li><span></span><small>Resolved</small></li>
+              </ol>
+            </section>
+            <div class="detail-columns">
+              <section class="card activity-card">
+                <div class="section-head">
+                  <div><h3>Activity</h3><p class="hint">Status, assignment, notes, and files update here.</p></div>
+                  <span class="live-indicator"><i></i>Live</span>
+                </div>
+                <ol class="activity-list" id="activity-list"></ol>
+                <form id="note-form" class="note-form">
+                  <label for="note-text">Add a note</label>
+                  <textarea id="note-text" maxlength="1000" placeholder="Share an update with the assigned person"></textarea>
+                  <button class="btn" id="add-note" type="submit">Add note</button>
+                </form>
+              </section>
+              <div class="detail-side">
+                <section class="card status-editor" data-role="staff">
+                  <div id="status-edit">
+                    <h3>Update status</h3>
+                    <label for="detail-status">Processing status</label>
+                    <select id="detail-status"></select>
+                    <button class="btn" id="save-status" type="button">Save status</button>
+                  </div>
+                  <div id="status-done" hidden>
+                    <h3>Processing status</h3>
+                    <p class="hint">This ticket is resolved.</p>
+                    <button class="btn alt" type="button" disabled>Resolved</button>
+                  </div>
+                </section>
+                <section class="card file-card">
+                  <h3>Attachments</h3>
+                  <label class="upload-area" id="upload-drop" for="file-input" data-role="barangay">
+                    <input class="file-input" id="file-input" type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" data-scope="detail">
+                    <span class="upload-icon" aria-hidden="true">↑</span>
+                    <strong>Click or drag to upload</strong>
+                    <span>Attach a photo or document to this ticket</span>
+                  </label>
+                  <div id="detail-files"></div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <template id="tpl-file-list"><ul class="file-list"></ul></template>
+  <template id="tpl-file-item">
+    <li class="file-item">
+      <span class="file-icon" aria-hidden="true" data-f="icon"></span>
+      <div class="file-copy"><b data-f="name"></b><small data-f="meta"></small></div>
+    </li>
+  </template>
+  <template id="tpl-file-empty"><p class="file-empty"></p></template>
+  <template id="tpl-activity">
+    <li class="activity-item">
+      <span class="activity-marker" aria-hidden="true"></span>
+      <div class="activity-copy">
+        <b data-f="title"></b>
+        <p class="activity-description" data-f="desc" hidden></p>
+        <p class="activity-note" data-f="note" hidden><em data-f="noteText"></em></p>
+        <small data-f="meta"></small>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
+

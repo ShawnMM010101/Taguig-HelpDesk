@@ -1,0 +1,137 @@
+:root {
+  color-scheme: light;
+  /* 50/30/10/10 balance: calm neutrals, navy-blue structure, gold, status accents. */
+  --bg: #f5f7fb;
+  --surf: #ffffff;
+  --ink: #0f2c6b;
+  --mute: #53647b;
+  --line: #d7dfeb;
+  --brand: #1e4db7;
+  --brand-ink: #ffffff;
+  --soft: #e9effa;
+  --panel: #0f2c6b;
+  --panel-ink: #ffffff;
+  --staff: #e23b45;
+  --err: #e23b45;
+  --sky: #2aa7c9;
+  --gold: #f7b32b;
+  --success: #26734d;
+  --progress: #26834f;
+
+  --s-open: #8a4b00;
+  --s-openbg: #fff0d6;
+  --s-asg: #1b4f9c;
+  --s-asgbg: #e0ecfd;
+  --s-prog: #4a3aa8;
+  --s-progbg: #e9e5fb;
+  --s-done: #17692f;
+  --s-donebg: #dcf4e3;
+
+  --p-low: #586273;
+  --p-med: #8a6200;
+  --p-high: #b5440d;
+  --p-urg: #b51e26;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #09152f;
+  --surf: #111f40;
+  --ink: #eef3ff;
+  --mute: #b8c4da;
+  --line: #2d4068;
+  --brand: #7397f2;
+  --brand-ink: #ffffff;
+  --soft: #1b2d54;
+  --panel: #07132b;
+  --panel-ink: #eef3ff;
+  --staff: #ff9299;
+  --err: #ff9299;
+  --sky: #58c3df;
+  --gold: #ffc64d;
+  --success: #8fe0b0;
+  --progress: #55c88a;
+
+  --s-open: #ffca70;
+  --s-openbg: #3d2c12;
+  --s-asg: #9fc3ff;
+  --s-asgbg: #1b3158;
+  --s-prog: #c3b8ff;
+  --s-progbg: #2b2754;
+  --s-done: #91e2a8;
+  --s-donebg: #173b2a;
+
+  --p-low: #aeb9ca;
+  --p-med: #ffd166;
+  --p-high: #ff9a62;
+  --p-urg: #ff817f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 "Poppins", system-ui, sans-serif;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surf);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  border-color: var(--brand);
+}
+
+.theme-toggle__icon {
+  color: var(--brand);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.theme-toggle--floating {
+  position: fixed;
+  z-index: 15;
+  top: 16px;
+  right: 18px;
+  box-shadow: 0 8px 24px rgb(15 44 107 / 12%);
+}
+
+:root[data-theme="dark"] .theme-toggle__icon {
+  color: var(--ink);
+}
+

@@ -1,1 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Sign in | City Hall Help Desk</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/styles.css?v=5">
+
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body data-view="login">
+  <main id="root" aria-label="City Hall Help Desk sign in">
+    <section class="login" aria-label="Sign in">
+      <section class="l" aria-labelledby="welcome-heading">
+        <div class="logo">
+          <i aria-hidden="true">
+            <svg
+              width="24"
+              height="23"
+              viewBox="0 0 27 26"
+              aria-hidden="true">
+              <path fill="#1e4db7" d="M13.5 0L27 10H0z"></path>
+              <g fill="#ffffff">
+                <rect x="3" y="11" width="3" height="11"></rect>
+                <rect x="12" y="11" width="3" height="11"></rect>
+                <rect x="21" y="11" width="3" height="11"></rect>
+                <rect x="1" y="23" width="26" height="3"></rect>
+              </g>
+            </svg>
+          </i>
+          <div>
+            City Hall
+            <small>Help desk</small>
+          </div>
+        </div>
+
+        <h2 id="welcome-heading">Report a problem. Track the fix.</h2>
+        <p>
+          Barangays submit CCTV and IT requests here. City Hall staff assign
+          a support person and schedule the visit.
+        </p>
+        <p>
+          <b>Support hours:</b> Monday to Friday, 8:00 AM to 5:00 PM.
+          First response within 1 business day.
+        </p>
+      </section>
+
+      <section class="r" aria-labelledby="login-heading">
+        <form id="lf" novalidate>
+          <h1 id="login-heading">Sign in</h1>
+          <p class="hint">
+            Demo page: any username and password works, and both are
+            filled in for you.
+          </p>
+
+          <label for="u">Username or email</label>
+          <input
+            id="u"
+            autocomplete="username"
+            value="juan.delacruz@cityhall.gov"
+            placeholder="juan.delacruz@cityhall.gov">
+
+          <div class="password-label">
+            <label for="p">Password</label>
+            <a href="#login">Forgot password?</a>
+          </div>
+          <div class="pw">
+            <input
+              id="p"
+              type="password"
+              autocomplete="current-password"
+              value="demo1234">
+            <button
+              type="button"
+              id="sp"
+              aria-pressed="false">Show</button>
+          </div>
+          <div class="err" id="le">Enter your username and password.</div>
+
+          <label class="remember">
+            <input type="checkbox">
+            <span>Keep me signed in for 30 days</span>
+          </label>
+
+          <button
+            type="button"
+            id="lb"
+            class="btn login-submit">
+            Sign in
+          </button>
+          <p class="hint help-note">
+            Trouble signing in? Contact your system administrator.
+          </p>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <div
+    class="modal"
+    id="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mt"></div>
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"></div>
+</body>
+</html>
+
+
+
 

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>All tickets | City Hall Help Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/styles.css?v=5">
+  <script src="../js/theme.js"></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body data-view="staff">
+  <div id="root">
+    <div class="app" id="app">
+      <aside id="side">
+        <div class="side-head">
+          <div class="logo">
+            <i aria-hidden="true">
+              <svg width="24" height="23" viewBox="0 0 27 26" aria-hidden="true">
+                <path fill="#1e4db7" d="M13.5 0L27 10H0z"></path>
+                <g fill="#ffffff">
+                  <rect x="3" y="11" width="3" height="11"></rect>
+                  <rect x="12" y="11" width="3" height="11"></rect>
+                  <rect x="21" y="11" width="3" height="11"></rect>
+                  <rect x="1" y="23" width="26" height="3"></rect>
+                </g>
+              </svg>
+            </i>
+            <div>City Hall<small>Help desk</small></div>
+          </div>
+          <button class="hb" type="button" id="menu-toggle" aria-label="Toggle navigation menu" aria-controls="side" aria-expanded="true">
+            <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">
+              <path d="M1 1.5h16M1 7h16M1 12.5h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </button>
+        </div>
+        <a class="nav" data-role="barangay" data-nav="tickets" href="tickets.html">My tickets</a>
+        <a class="nav" data-role="barangay" href="tickets.html?new=1">Submit ticket</a>
+        <a class="nav" data-role="staff" data-nav="staff" href="staff.html">All tickets</a>
+        <section class="sidebar-calendar" id="sidebar-calendar" aria-label="Ticket calendar">
+          <div class="calendar-heading">
+            <button class="calendar-step" type="button" id="calendar-prev" aria-label="Previous month">‹</button>
+            <h2 id="calendar-month"></h2>
+            <button class="calendar-step" type="button" id="calendar-next" aria-label="Next month">›</button>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+          </div>
+          <div class="calendar-days" id="calendar-days" role="grid"></div>
+          <div class="calendar-agenda" aria-live="polite">
+            <b class="calendar-agenda-title" id="calendar-agenda-title"></b>
+            <ul class="calendar-events" id="calendar-events"></ul>
+          </div>
+        </section>
+
+        <div class="role">
+          <b>Preview as</b>
+          <div class="seg" role="group" aria-label="Preview role">
+            <button type="button" data-set-role="barangay">Barangay</button>
+            <button type="button" data-set-role="staff">City Hall</button>
+          </div>
+        </div>
+        <a class="nav nav-signout" href="index.html">Sign out</a>
+      </aside>
+      <main>
+        <header>
+          <div class="header-title">
+            <h1 id="page-title"></h1>
+          </div>
+          <div class="header-actions">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+              <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+              <span class="theme-toggle__label">Dark mode</span>
+            </button>
+            <div class="who">
+              <span class="tag" id="who-tag"></span>
+              <span id="who-name"></span>
+              <span class="av" id="who-av" aria-hidden="true"></span>
+            </div>
+          </div>
+        </header>
+        <div class="page">
+          <div class="stats">
+            <div class="stat"><span id="stat-first-label"></span><b id="stat-first"></b></div>
+            <div class="stat"><span>Assigned</span><b id="stat-assigned"></b></div>
+            <div class="stat"><span>In progress</span><b id="stat-progress"></b></div>
+            <div class="stat"><span>Resolved</span><b id="stat-resolved"></b></div>
+          </div>
+          <div class="bar">
+            <div class="grow"><input id="q" type="search" aria-label="Search tickets" placeholder="Search by ticket ID, subject or barangay"></div>
+            <div class="filter-field">
+              <label class="sr" for="fs">Status</label>
+              <select id="fs" aria-label="Status">
+                <option value="All">All Status</option>
+                <option value="Open">Open</option>
+                <option value="Assigned">Assigned</option>
+                <option value="InProgress">In progress</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label class="sr" for="fc">Category</label>
+              <select id="fc" aria-label="Category">
+                <option value="All">All Categories</option>
+                <option value="Network">Network</option>
+                <option value="Hardware">Hardware</option>
+                <option value="CCTV">CCTV</option>
+                <option value="Documents">Documents</option>
+              </select>
+            </div>
+            <a class="btn new-ticket" data-role="barangay" href="tickets.html?new=1">New ticket</a>
+          </div>
+          <details class="lg" id="color-guide" open>
+            <summary>Color guide</summary>
+            <div class="g">
+              <div>
+                <h4>Priority</h4>
+                <ul>
+                  <li><span class="priority-chip priority-urgent">Urgent</span><span>Service fully down or a safety risk</span></li>
+                  <li><span class="priority-chip priority-high">High</span><span>Part of the service is down</span></li>
+                  <li><span class="priority-chip priority-medium">Medium</span><span>Affects daily work</span></li>
+                  <li><span class="priority-chip priority-low">Low</span><span>Can wait a few days</span></li>
+                </ul>
+              </div>
+              <div>
+                <h4>Status</h4>
+                <ul>
+                  <li><span class="status-pill status-open">Open</span><span>Not assigned to a person yet</span></li>
+                  <li><span class="status-pill status-assigned">Assigned</span><span>An assigned person is set</span></li>
+                  <li><span class="status-pill status-inprogress">In progress</span><span>Work is in progress</span></li>
+                  <li><span class="status-pill status-resolved">Resolved</span><span>Fixed and closed</span></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <div class="ticket-list">
+            <div class="tbl" id="ticket-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ticket</th><th>Issue</th><th>Priority</th><th>Status</th>
+                    <th>Assigned Person</th><th>Filed</th><th><span class="sr">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="ticket-rows"></tbody>
+              </table>
+            </div>
+            <div class="card empty" id="ticket-empty" hidden>
+              <b>No tickets match these filters</b>
+              <span>Clear the search or filters to see everything.</span>
+              <button class="btn alt" type="button" id="clear-filters">Clear filters</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <template id="tpl-mark"><mark class="keyword"></mark></template>
+  <template id="tpl-ticket-row">
+    <tr class="ticket-row">
+      <td class="id">#<span data-f="id"></span></td>
+      <td class="sub">
+        <div class="ticket-subject"><b data-f="sub"></b><span class="age-badge" data-f="age"></span></div>
+        <small class="ticket-meta" data-f="metaWrap">
+          <span class="category-chip" data-f="cat"></span>
+          <span class="ticket-meta-text" data-f="meta"></span>
+        </small>
+      </td>
+      <td><span class="priority-chip" data-f="pri"></span></td>
+      <td class="status-cell"><span class="status-pill" data-f="status"></span></td>
+      <td class="assigned-cell" data-f="person"></td>
+      <td class="date-cell" data-f="date"></td>
+      <td class="row-actions">
+        <button class="btn sm" type="button" data-f="assign" hidden></button>
+        <button class="btn alt sm" type="button" data-f="reassigned" disabled hidden>Reassigned</button>
+        <a class="btn btn-view sm" data-f="view">View</a>
+      </td>
+    </tr>
+  </template>
+  <template id="tpl-assign">
+    <div class="card assignment-card">
+      <form id="assignment-form">
+        <h2 id="mt">Assign support request</h2>
+        <p class="hint" data-f="ref"></p>
+        <label for="assignee">Assigned Person</label>
+        <select id="assignee"></select>
+        <label for="assignment-status">Status</label>
+        <select id="assignment-status"></select>
+        <label for="assignment-priority">Priority</label>
+        <select id="assignment-priority"><option value="">Select priority</option></select>
+        <div class="err assignment-error"></div>
+        <label for="visit-date">Visit date and time</label>
+        <input id="visit-date" type="datetime-local">
+        <label for="dispatch-notes">Dispatch notes</label>
+        <textarea id="dispatch-notes" maxlength="1000" placeholder="Add instructions for the assigned person"></textarea>
+        <div class="form-actions">
+          <button class="btn alt" type="button" data-close-modal>Cancel</button>
+          <button class="btn" type="submit">Save assignment</button>
+        </div>
+      </form>
+    </div>
+  </template>
+</body>
+</html>
+
